@@ -2,7 +2,7 @@
 
 ![access public](https://img.shields.io/badge/access-public-brightgreen) ![format JSON](https://img.shields.io/badge/format-JSON-blue) ![method GET](https://img.shields.io/badge/method-GET-informational) ![records 82](https://img.shields.io/badge/records-82-lightgrey)
 
-The 82 PLUS Malaysia stops (R&R rest areas, lay-bys, overhead bridge restaurants and rest and service areas) on PLUS expressways, one row per place and travel direction, with kilometer marker, facility yes or no flags, petrol and EV charging brands and coordinates. Filter by state, highway, direction, stop type or any facility, or use a latitude and longitude range.
+The 82 PLUS Malaysia stops (R&R rest areas, lay-bys, overhead bridge restaurants and rest and service areas) on PLUS expressways, one row per place and travel direction, with kilometer marker, facility yes or no flags and petrol and EV charging brands. Filter by state, highway, direction, stop type or any facility. The latitude and longitude fields are in the schema but are blank for every row for now.
 
 ## Endpoint
 
@@ -27,7 +27,7 @@ Disallowed means the field is returned in the output but cannot be used as a fil
 | `name` | Optional | Yes | No | Optional filter for the place name, such as Tapah, Gurun or Sungai Buloh Lay-by; each place appears once per direction, so most names have 2 rows. |
 | `stop_type` | Optional | No | No | Optional exact filter for the kind of stop: R&R (full rest and relax area; 24 rows), Lay-by (small stop; 42), OBR (overhead bridge restaurant; 6) or RSA (rest and service area on LPT2; 10). |
 | `highway` | Optional | Yes | No | Optional filter for the expressway name, such as North South Expressway (58 rows), East Coast Expressway (LPT2) or Second Link Expressway; blank for 8 rows where the highway is not known. |
-| `highway_ref` | Optional | No | No | Optional exact filter for the OpenStreetMap route code: E1 (34 rows), E2 (24), E8 (10), E3, E6 or E15; blank for 8 rows. |
+| `highway_ref` | Optional | No | No | Optional exact filter for the expressway route code used by the Malaysian Highway Authority (LLM): E1 (34 rows), E2 (24), E8 (10), E3, E6 or E15; blank for 8 rows. |
 | `direction` | Optional | No | No | Optional exact filter for the travel direction the stop serves: Northbound, Southbound, Eastbound or Westbound (only Penanti and Mambau use east and west). |
 | `km` | Optional | No | Yes | Optional filter for the kilometer marker as printed by PLUS, a number from 4.9 to 458.3; markers run from Johor Bahru northward on the North South Expressway but restart on the other highways, so use it together with highway. |
 | `customer_service_phone` | Optional | No | No | Optional exact filter for the PLUS customer service phone as text: +603 7666 4666 (72 rows) or +609 681 7755 (10 rows on LPT2). |
@@ -39,11 +39,11 @@ Disallowed means the field is returned in the output but cannot be used as a fil
 | `ev_charging` | Optional | No | No | Optional exact filter, yes or no: whether PLUS lists an EV charging station; 30 yes, 52 no. |
 | `petrol_brand` | Optional | Yes | No | Optional filter for the petrol brands listed at the stop, such as Shell, Petronas, Petron, BHP or Caltex; several brands are joined with a slash; blank for 30 rows. |
 | `ev_brand` | Optional | Yes | No | Optional filter for the EV charging operator listed, such as TNB Electron, JomCharge, ChargEV, Gentari or Shell Recharge; blank for 52 rows. |
-| `location[latitude]` | Optional | No | Yes | Optional filter for latitude in decimal degrees (WGS84); use a range to search a box. Values run from 1.6574 to 5.9662; blank for 16 rows with no safe map match. |
-| `location[longitude]` | Optional | No | Yes | Optional filter for longitude in decimal degrees (WGS84); use a range to search a box. Values run from 100.4177 to 103.507; blank for 16 rows with no safe map match. |
-| `osm_id` | Optional | No | No | Optional exact filter for the OpenStreetMap element used for the coordinates, such as w317665021 (w for way, n for node, r for relation); blank for 16 rows. |
+| `location[latitude]` | Optional | No | Yes | Optional filter for latitude in decimal degrees (WGS84). Currently blank for all 82 rows, so a range returns nothing. |
+| `location[longitude]` | Optional | No | Yes | Optional filter for longitude in decimal degrees (WGS84). Currently blank for all 82 rows, so a range returns nothing. |
+| `osm_id` | Optional | No | No | Not used. Blank for all 82 rows. |
 | `operator` | Disallowed | No | No | The highway operator; every row is PLUS Malaysia Berhad. |
-| `coordinate_match` | Disallowed | No | No | The how the coordinates were matched: carriageway_side (40 rows), name_with_direction (11), name_shared_both_directions (8), name_single (7); blank for 16 rows. |
+| `coordinate_match` | Disallowed | No | No | Not used. Blank for all 82 rows. |
 
 * Parameters are combined with AND. Text matches ignore case. See [How filters work](../../README.md#how-filters-work) for the wildcard and range syntax.
 
@@ -60,7 +60,7 @@ Nested objects are shown with dots, for example `address.street` is the `street`
 | `stop_type` | string | The kind of stop: R&R (full rest and relax area; 24 rows), Lay-by (small stop; 42), OBR (overhead bridge restaurant; 6) or RSA (rest and service area on LPT2; 10). |
 | `operator` | string | The highway operator; every row is PLUS Malaysia Berhad. |
 | `highway` | string | The expressway name, such as North South Expressway (58 rows), East Coast Expressway (LPT2) or Second Link Expressway; blank for 8 rows where the highway is not known. |
-| `highway_ref` | string | The OpenStreetMap route code: E1 (34 rows), E2 (24), E8 (10), E3, E6 or E15; blank for 8 rows. |
+| `highway_ref` | string | The expressway route code used by the Malaysian Highway Authority (LLM): E1 (34 rows), E2 (24), E8 (10), E3, E6 or E15; blank for 8 rows. |
 | `direction` | string | The travel direction the stop serves: Northbound, Southbound, Eastbound or Westbound (only Penanti and Mambau use east and west). |
 | `address.state` | string | Required. Allowed values: Perak (20); Johor (14); Negeri Sembilan (10); Selangor (10); Terengganu (10); Penang (7); Kedah (6); Melaka (5). Use * to list all rows. |
 | `km` | number | The kilometer marker as printed by PLUS, a number from 4.9 to 458.3; markers run from Johor Bahru northward on the North South Expressway but restart on the other highways, so use it together with highway. |
@@ -73,10 +73,10 @@ Nested objects are shown with dots, for example `address.street` is the `street`
 | `ev_charging` | string | Optional exact filter, yes or no: whether PLUS lists an EV charging station; 30 yes, 52 no. |
 | `petrol_brand` | string | The petrol brands listed at the stop, such as Shell, Petronas, Petron, BHP or Caltex; several brands are joined with a slash; blank for 30 rows. |
 | `ev_brand` | string | The EV charging operator listed, such as TNB Electron, JomCharge, ChargEV, Gentari or Shell Recharge; blank for 52 rows. |
-| `location.latitude` | string | Latitude in decimal degrees (WGS84). |
-| `location.longitude` | string | Longitude in decimal degrees (WGS84). |
-| `osm_id` | string | The OpenStreetMap element used for the coordinates, such as w317665021 (w for way, n for node, r for relation); blank for 16 rows. |
-| `coordinate_match` | string | How the coordinates were matched: carriageway_side (40 rows), name_with_direction (11), name_shared_both_directions (8), name_single (7); blank for 16 rows. |
+| `location.latitude` | string | Latitude in decimal degrees (WGS84). Blank for all 82 rows for now. |
+| `location.longitude` | string | Longitude in decimal degrees (WGS84). Blank for all 82 rows for now. |
+| `osm_id` | string | Not used. Blank for all 82 rows. |
+| `coordinate_match` | string | Not used. Blank for all 82 rows. |
 
 ## Example
 
@@ -91,7 +91,7 @@ Response (11 rows, first 2 shown):
 ```json
 [
   {
-    "__id": 46,
+    "__id": 128,
     "name": "Behrang",
     "stop_type": "Lay-by",
     "operator": "PLUS Malaysia Berhad",
@@ -112,14 +112,14 @@ Response (11 rows, first 2 shown):
     "petrol_brand": "Petron",
     "ev_brand": "Gentari",
     "location": {
-      "latitude": 3.782676,
-      "longitude": 101.446384
+      "latitude": null,
+      "longitude": null
     },
-    "osm_id": "w857846131",
-    "coordinate_match": "carriageway_side"
+    "osm_id": null,
+    "coordinate_match": null
   },
   {
-    "__id": 47,
+    "__id": 129,
     "name": "Bukit Gantang",
     "stop_type": "Lay-by",
     "operator": "PLUS Malaysia Berhad",
@@ -140,11 +140,11 @@ Response (11 rows, first 2 shown):
     "petrol_brand": "Caltex",
     "ev_brand": "EVC",
     "location": {
-      "latitude": 4.772746,
-      "longitude": 100.762404
+      "latitude": null,
+      "longitude": null
     },
-    "osm_id": "w445962693",
-    "coordinate_match": "carriageway_side"
+    "osm_id": null,
+    "coordinate_match": null
   }
 ]
 ```
@@ -161,6 +161,6 @@ Returns 11 rows.
 
 ## Data source
 
-Names, directions, kilometre marks and facilities from the public PLUS Malaysia facilities pages (facts only). Coordinates and highway names: Data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright).
+Names, directions, kilometre marks and facilities from the public PLUS Malaysia facilities pages (facts only), https://www.plus.com.my/our-facilities/. Highway names and route codes (E1, E2, E3, E6, E8, E15) checked against PLUS Malaysia, https://www.plus.com.my/our-expressways/, and the Malaysian Highway Authority (Lembaga Lebuhraya Malaysia, LLM), https://www.llm.gov.my/awam/highway/. LLM data is shared under the Malaysia Government Open Data Terms of Use 1.0 (Terma Penggunaan Data Terbuka Kerajaan 1.0), https://www.llm.gov.my/awam/panduandata. Data dan maklumat tertakluk di bawah Terma Penggunaan Data Terbuka Kerajaan Malaysia 1.0.
 
 [Back to all APIs](../../README.md)
